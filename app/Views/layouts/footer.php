@@ -21,23 +21,23 @@ $active = $activeNav ?? 'builder';
         <div>
           <div class="text-white font-bold uppercase tracking-wider mb-3">Template Kelompok</div>
           <ul class="space-y-2 text-slate-400 text-xs">
-            <li><a href="<?= Controller::e(Controller::url('/')) ?>#player-series" class="hover:text-amber-400 transition-colors">Dicky_208</a></li>
-            <li><a href="<?= Controller::e(Controller::url('/')) ?>#player-series" class="hover:text-amber-400 transition-colors">Devano_211</a></li>
-            <li><a href="<?= Controller::e(Controller::url('/')) ?>#player-series" class="hover:text-amber-400 transition-colors">Himam_179</a></li>
+            <li><a href="<?= Controller::e(Controller::url('/')) ?>#player-series" class="hover:text-purple-400 transition-colors">Dicky_208</a></li>
+            <li><a href="<?= Controller::e(Controller::url('/')) ?>#player-series" class="hover:text-purple-400 transition-colors">Devano_211</a></li>
+            <li><a href="<?= Controller::e(Controller::url('/')) ?>#player-series" class="hover:text-purple-400 transition-colors">Himam_179</a></li>
           </ul>
         </div>
         <div>
           <div class="text-white font-bold uppercase tracking-wider mb-3">Navigasi MVC</div>
           <ul class="space-y-2 text-slate-400 text-xs">
-            <li><a href="<?= Controller::e(Controller::url('/')) ?>" class="hover:text-amber-400 transition-colors">Konfigurator PC Builder</a></li>
-            <li><a href="<?= Controller::e(Controller::url('/components')) ?>" class="hover:text-amber-400 transition-colors">Katalog Komponen (CRUD)</a></li>
-            <li><a href="<?= Controller::e(Controller::url('/builds')) ?>" class="hover:text-amber-400 transition-colors">Rakitan Tersimpan (CRUD)</a></li>
+            <li><a href="<?= Controller::e(Controller::url('/')) ?>" class="hover:text-purple-400 transition-colors">Konfigurator PC Builder</a></li>
+            <li><a href="<?= Controller::e(Controller::url('/components')) ?>" class="hover:text-purple-400 transition-colors">Katalog Komponen (CRUD)</a></li>
+            <li><a href="<?= Controller::e(Controller::url('/builds')) ?>" class="hover:text-purple-400 transition-colors">Rakitan Tersimpan (CRUD)</a></li>
           </ul>
         </div>
         <div>
           <div class="text-white font-bold uppercase tracking-wider mb-3">Bantuan &amp; Info</div>
           <ul class="space-y-2 text-slate-400 text-xs">
-            <li><a href="<?= Controller::e(Controller::url('/')) ?>#faq-section" class="hover:text-amber-400 transition-colors">Pertanyaan Umum (FAQ)</a></li>
+            <li><a href="<?= Controller::e(Controller::url('/')) ?>#faq-section" class="hover:text-purple-400 transition-colors">Pertanyaan Umum (FAQ)</a></li>
             <li><span class="text-slate-500">MySQL PDO Prepared Statements</span></li>
             <li><span class="text-slate-500">Validasi Input di Controller</span></li>
           </ul>

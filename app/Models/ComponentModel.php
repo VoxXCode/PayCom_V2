@@ -281,5 +281,30 @@ class ComponentModel
         }
         return $candidate;
     }
+
+    /**
+     * Mengambil data seed terfilter saat database offline.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getSeedComponentsFiltered(?string $type = null, string $search = ''): array
+    {
+        $all = SeedData::getComponents();
+        return array_values(array_filter($all, function (array $item) use ($type, $search): bool {
+            if ($type !== null && $type !== '' && $item['type'] !== $type) {
+                return false;
+            }
+            if ($search !== '') {
+                $q = mb_strtolower($search);
+                $nameMatch = mb_stripos($item['name'], $q) !== false;
+                $specsMatch = mb_stripos($item['specs_summary'], $q) !== false;
+                $socketMatch = !empty($item['socket']) && mb_stripos((string) $item['socket'], $q) !== false;
+                if (!$nameMatch && !$specsMatch && !$socketMatch) {
+                    return false;
+                }
+            }
+            return true;
+        }));
+    }
 }
 

@@ -28,6 +28,8 @@ class BuildController extends Controller
             $builds = $model->getAll($search, $purpose);
         } catch (Throwable $e) {
             $dbError = $e->getMessage();
+            $model = new BuildModel();
+            $builds = $model->getSeedBuildsFiltered($search, $purpose);
         }
 
         $this->render('builds/index', [

@@ -26,16 +26,18 @@ $active = $activeNav ?? 'builder';
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @theme {
-      --color-brand-bg: #0b0c10;
-      --color-brand-surface: #141721;
-      --color-brand-hover: #1a1e2b;
-      --color-brand-primary: #f97316;
-      --color-brand-primary-hover: #ea580c;
-      --color-brand-gold: #fbbf24;
+      --color-brand-bg: #0c0c0e;
+      --color-brand-surface: #141417;
+      --color-brand-hover: #222228;
+      --color-brand-primary: #7c3aed;
+      --color-brand-primary-hover: #6d28d9;
+      --color-brand-purple: #7c3aed;
+      --color-brand-purple-hover: #6d28d9;
+      --color-brand-blue: #3b82f6;
       --color-brand-success: #10b981;
-      --color-brand-danger: #f43f5e;
+      --color-brand-danger: #ef4444;
       --color-brand-warning: #f59e0b;
-      --color-brand-muted: #94a3b8;
+      --color-brand-muted: #a1a1aa;
     }
   </style>
 
@@ -62,21 +64,7 @@ $active = $activeNav ?? 'builder';
 
       <!-- Brand Logo & Studio Mark -->
       <a href="<?= Controller::e(Controller::url('/')) ?>" class="brand-area group" aria-label="PayCom BLD Beranda">
-        <div class="brand-badge-box">
-          <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
-            <rect x="9" y="9" width="6" height="6"></rect>
-            <line x1="9" y1="1" x2="9" y2="4"></line>
-            <line x1="15" y1="1" x2="15" y2="4"></line>
-            <line x1="9" y1="20" x2="9" y2="23"></line>
-            <line x1="15" y1="20" x2="15" y2="23"></line>
-            <line x1="20" y1="9" x2="23" y2="9"></line>
-            <line x1="20" y1="14" x2="23" y2="14"></line>
-            <line x1="1" y1="9" x2="4" y2="9"></line>
-            <line x1="1" y1="14" x2="4" y2="14"></line>
-          </svg>
-        </div>
+        <div class="brand-badge-box">NZ</div>
         <div class="brand-text-wrap">
           <div class="brand-title-row">
             <span class="brand-title">PAYCOM</span>
@@ -91,19 +79,19 @@ $active = $activeNav ?? 'builder';
         <ul class="nav-links flex items-center gap-2">
           <li>
             <a href="<?= Controller::e(Controller::url('/')) ?>"
-               class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors <?= $active === 'builder' ? 'bg-orange-500/15 text-orange-400 border border-orange-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5' ?>">
+               class="px-3.5 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors <?= $active === 'builder' ? 'bg-purple-600/20 text-purple-300 border border-purple-500/30' : 'text-zinc-300 hover:text-white hover:bg-white/5' ?>">
               Konfigurator
             </a>
           </li>
           <li>
             <a href="<?= Controller::e(Controller::url('/components')) ?>"
-               class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors <?= $active === 'components' ? 'bg-orange-500/15 text-orange-400 border border-orange-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5' ?>">
+               class="px-3.5 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors <?= $active === 'components' ? 'bg-purple-600/20 text-purple-300 border border-purple-500/30' : 'text-zinc-300 hover:text-white hover:bg-white/5' ?>">
               Katalog Komponen
             </a>
           </li>
           <li>
             <a href="<?= Controller::e(Controller::url('/builds')) ?>"
-               class="px-3 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors <?= $active === 'builds' ? 'bg-orange-500/15 text-orange-400 border border-orange-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5' ?>">
+               class="px-3.5 py-2 rounded-lg text-xs font-semibold tracking-wide transition-colors <?= $active === 'builds' ? 'bg-purple-600/20 text-purple-300 border border-purple-500/30' : 'text-zinc-300 hover:text-white hover:bg-white/5' ?>">
               Rakitan Tersimpan
             </a>
           </li>
@@ -114,12 +102,12 @@ $active = $activeNav ?? 'builder';
       <div class="header-tools">
         <?php if ($active === 'builder'): ?>
           <div class="top-wattage-card" id="top-wattage-display" aria-live="polite">
-            <svg class="ui-icon text-amber-400" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            <svg class="ui-icon text-purple-400" width="16" height="16" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
-            <span class="wattage-val font-bold text-amber-400">0W</span>
-            <span class="wattage-rec text-slate-400 text-xs">(Pilih CPU/GPU)</span>
+            <span class="wattage-val font-bold text-purple-400">0W</span>
+            <span class="wattage-rec text-zinc-400 text-xs">(Pilih CPU/GPU)</span>
           </div>
 
           <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-api-status"

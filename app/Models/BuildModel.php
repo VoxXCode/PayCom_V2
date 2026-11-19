@@ -225,5 +225,29 @@ class BuildModel
             ]);
         }
     }
+
+    /**
+     * Mengambil daftar rakitan seed terfilter saat database offline.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getSeedBuildsFiltered(string $search = '', string $purpose = ''): array
+    {
+        $all = SeedData::getBuilds();
+        return array_values(array_filter($all, function (array $b) use ($search, $purpose): bool {
+            if ($purpose !== '' && $b['purpose'] !== $purpose) {
+                return false;
+            }
+            if ($search !== '') {
+                $q = mb_strtolower($search);
+                $nameMatch = mb_stripos($b['build_name'], $q) !== false;
+                $builderMatch = mb_stripos($b['builder_name'], $q) !== false;
+                if (!$nameMatch && !$builderMatch) {
+                    return false;
+                }
+            }
+            return true;
+        }));
+    }
 }
 

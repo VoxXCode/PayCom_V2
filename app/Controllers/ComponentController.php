@@ -27,6 +27,8 @@ class ComponentController extends Controller
             $components = $model->getAll($selectedType !== '' ? $selectedType : null, $searchQuery);
         } catch (Throwable $e) {
             $dbError = $e->getMessage();
+            $model = new ComponentModel();
+            $components = $model->getSeedComponentsFiltered($selectedType !== '' ? $selectedType : null, $searchQuery);
         }
 
         $this->render('components/index', [
