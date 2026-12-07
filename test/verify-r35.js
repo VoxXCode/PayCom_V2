@@ -1,9 +1,9 @@
 // Skrip verifikasi interaksi lengkap R-35 (Click-Through Simulation)
 import fs from "node:fs";
 import path from "node:path";
-import { HARDWARE_DATABASE, COMPONENT_CATEGORIES } from "../js/data/components.js";
-import { filterAvailableComponents, validateBuild } from "../js/engine/compatibility.js";
-import { calculateWattage } from "../js/engine/wattage.js";
+import { HARDWARE_DATABASE, COMPONENT_CATEGORIES } from "../public/js/data/components.js";
+import { filterAvailableComponents, validateBuild } from "../public/js/engine/compatibility.js";
+import { calculateWattage } from "../public/js/engine/wattage.js";
 import {
   calculateTotalPrice,
   getComponentPriceInfo,
@@ -11,18 +11,17 @@ import {
   getApiStatus,
   setManualPrice,
   formatRupiah
-} from "../js/engine/pricing.js";
-import { generateBuildText } from "../js/engine/exporter.js";
+} from "../public/js/engine/pricing.js";
+import { generateBuildText } from "../public/js/engine/exporter.js";
 
 console.log("=== VERIFIKASI CLICK-THROUGH ELEMEN INTERAKTIF (R-35) ===");
 
 const logStep = (step, result) => console.log(`[VERIFIED] Langkah ${step}: ${result}`);
 
-// 1. Verifikasi File PHP MVC View dan elemen penting
+// 1. Verifikasi File Blade View Laravel dan elemen penting
 const htmlContent =
-  fs.readFileSync("./app/Views/layouts/header.php", "utf-8") +
-  fs.readFileSync("./app/Views/builder/index.php", "utf-8") +
-  fs.readFileSync("./app/Views/layouts/footer.php", "utf-8");
+  fs.readFileSync("./resources/views/layouts/app.blade.php", "utf-8") +
+  fs.readFileSync("./resources/views/builder/index.blade.php", "utf-8");
 if (htmlContent.includes("component-slots-container") &&
     htmlContent.includes("top-wattage-display") &&
     htmlContent.includes("hardware-warnings-panel") &&

@@ -1,15 +1,15 @@
 // Unit & Integration Test Suite untuk PayCom PC Builder Engine
-import { HARDWARE_DATABASE, COMPONENT_CATEGORIES } from "../js/data/components.js";
-import { filterAvailableComponents, validateBuild } from "../js/engine/compatibility.js";
-import { calculateWattage } from "../js/engine/wattage.js";
+import { HARDWARE_DATABASE, COMPONENT_CATEGORIES } from "../public/js/data/components.js";
+import { filterAvailableComponents, validateBuild } from "../public/js/engine/compatibility.js";
+import { calculateWattage } from "../public/js/engine/wattage.js";
 import {
   calculateTotalPrice,
   getComponentPriceInfo,
   setApiStatus,
   setManualPrice,
   clearManualPrice
-} from "../js/engine/pricing.js";
-import { generateBuildText } from "../js/engine/exporter.js";
+} from "../public/js/engine/pricing.js";
+import { generateBuildText } from "../public/js/engine/exporter.js";
 
 let passed = 0;
 let failed = 0;
